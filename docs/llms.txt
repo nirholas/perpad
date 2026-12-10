@@ -1,6 +1,6 @@
 # perpad
 
-> Open-source framework for autonomous perp-trading agents on Hyperliquid: hard risk limits, a tamper-evident public decision journal, paper and live modes, and an MCP server.
+> Open-source TypeScript framework for autonomous AI perp-trading agents on Hyperliquid: hard risk limits enforced in code, a tamper-evident hash-chained decision journal, paper mode on live prices, and a read-only MCP server.
 
 perpad is a TypeScript library and CLI. An LLM agent reads live Hyperliquid prices and its account, then opens or closes isolated-margin BTC/ETH perps. Every order passes a risk engine that enforces hard limits in code. Every thought and action is written to a hash-chained public journal. Paper mode (real prices, simulated fills) is the default; live mode needs an explicit flag.
 
@@ -13,7 +13,7 @@ perpad is a TypeScript library and CLI. An LLM agent reads live Hyperliquid pric
 - [Fee split and profit routing](https://nirholas.github.io/perpad/fees-and-profit.html): Integer-exact 30/70 creator-fee split, the $15 sweep minimum, and buyback, compound or payout profit routing.
 - [MCP server](https://nirholas.github.io/perpad/mcp.html): A read-only Model Context Protocol server: live markets, dry-run risk checks and journal audits for any MCP client.
 - [Security model](https://nirholas.github.io/perpad/security.html): Threat model, key handling, what the code refuses to do, and what it cannot protect you from.
-- [FAQ](https://nirholas.github.io/perpad/faq.html): Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do.
+- [FAQ](https://nirholas.github.io/perpad/faq.html): Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do.
 - [Roadmap](https://nirholas.github.io/perpad/roadmap.html): What ships today, what is next (Solana fee leg, pump.fun launch, profit payouts) and what is out of scope.
 
 ## Optional

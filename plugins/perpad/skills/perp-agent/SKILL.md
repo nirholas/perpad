@@ -5,7 +5,7 @@ description: Configure, run and audit a perpad autonomous perp-trading agent on 
 
 # perpad: perp-trading agents with hard limits
 
-perpad lets an LLM agent trade BTC and ETH perps on Hyperliquid through five tools, behind a deterministic risk engine that clamps or refuses orders. Every thought, action and refusal goes to a SHA-256 hash-chained JSONL journal. Node 20+, TypeScript. It is not published to npm, so work from a clone.
+perpad lets an LLM agent trade BTC and ETH perps on Hyperliquid through five tools, behind a deterministic risk engine that clamps or refuses orders. Every thought, action and refusal goes to a SHA-256 hash-chained JSONL journal. Node 22.20+ or 24.5+, TypeScript. It is not published to npm, so work from a clone.
 
 ## Setup
 

@@ -52,7 +52,7 @@ URL: https://nirholas.github.io/perpad/quickstart.html
 
 # Quickstart
 
-From clone to a journaled paper-trading tick in about five minutes. Needs Node 20+ and an Anthropic API key. No exchange key for paper mode.
+From clone to a journaled paper-trading tick in about five minutes. Needs Node 22.20+ or 24.5+ and an Anthropic API key. No exchange key for paper mode.
 
 ## 1. Install
 
@@ -332,6 +332,15 @@ No. It is a library and CLI you run yourself. You hold your own keys.
 
 ### Does it make money?
 No claim is made. Leveraged trading is zero-sum before fees and most traders lose. Paper-trade first.
+
+### Can I try it without an exchange account or real money?
+Yes. Paper mode is the default: real Hyperliquid prices, simulated fills, the 0.045% taker fee and isolated liquidation, starting from paper.startingUsd (1000 by default). Only ANTHROPIC_API_KEY is needed. Set "testnet": true to use Hyperliquid testnet.
+
+### Can the AI agent withdraw or transfer my funds?
+No. The model has five tools and none of them withdraws, transfers, switches to cross margin or changes limits. Live mode expects a Hyperliquid API wallet key, which can trade but cannot withdraw, and refuses to start without both --live and --i-understand-real-funds.
+
+### How do I check that a journal has not been edited?
+Run perpad verify <journal.jsonl>. It prints ok with the entry count, or TAMPERED with the sequence number where the hash chain first breaks, and exits non-zero.
 
 ### Which models work?
 Any Claude model with tool use. The default is claude-sonnet-5-5; set model in the config.

@@ -20,7 +20,7 @@ const pages = [
   { slug: "fees-and-profit", title: "Fee split and profit routing", nav: "Fees", desc: "Integer-exact 30/70 creator-fee split, the $15 sweep minimum, and buyback, compound or payout profit routing." },
   { slug: "mcp", title: "MCP server", nav: "MCP", desc: "A read-only Model Context Protocol server: live markets, dry-run risk checks and journal audits for any MCP client." },
   { slug: "security", title: "Security model", nav: "Security", desc: "Threat model, key handling, what the code refuses to do, and what it cannot protect you from." },
-  { slug: "faq", title: "FAQ", nav: "FAQ", desc: "Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do." },
+  { slug: "faq", title: "FAQ", nav: "FAQ", desc: "Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do." },
   { slug: "roadmap", title: "Roadmap", nav: "Roadmap", desc: "What ships today, what is next (Solana fee leg, pump.fun launch, profit payouts) and what is out of scope." },
 ];
 

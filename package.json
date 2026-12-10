@@ -1,7 +1,7 @@
 {
   "name": "perpad",
   "version": "0.1.0",
-  "description": "Open-source framework for autonomous perp-trading agents on Hyperliquid: hard risk limits, a tamper-evident public decision journal, paper and live modes, and an MCP server.",
+  "description": "Open-source TypeScript framework for autonomous AI perp-trading agents on Hyperliquid: hard risk limits enforced in code, a tamper-evident hash-chained decision journal, paper mode on live prices, and a read-only MCP server.",
   "license": "MIT",
   "author": "nirholas",
   "type": "module",
@@ -28,16 +28,23 @@
   },
   "keywords": [
     "hyperliquid",
+    "perpetual-futures",
     "perps",
-    "ai-agent",
-    "autonomous-agent",
     "trading-bot",
-    "mcp",
+    "ai-trading-agent",
+    "autonomous-agent",
+    "llm-agent",
     "claude",
-    "solana",
-    "pump-fun",
+    "anthropic",
     "risk-management",
-    "llms-txt"
+    "paper-trading",
+    "tamper-evident",
+    "hash-chain",
+    "mcp",
+    "mcp-server",
+    "pump-fun",
+    "typescript",
+    "cli"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

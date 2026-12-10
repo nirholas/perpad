@@ -5,7 +5,7 @@
 **Autonomous perp-trading agents on Hyperliquid, with limits the model cannot override.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3ddc97.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A520-3ddc97.svg)](package.json)
+[![Node](https://img.shields.io/badge/node-22.20%2B%20%7C%2024.5%2B-3ddc97.svg)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](tsconfig.json)
 [![MCP](https://img.shields.io/badge/MCP-server-8a63d2.svg)](https://nirholas.github.io/perpad/mcp.html)
 [![llms.txt](https://img.shields.io/badge/llms.txt-yes-blue.svg)](https://nirholas.github.io/perpad/llms.txt)
@@ -13,6 +13,8 @@
 [Docs](https://nirholas.github.io/perpad/) · [Quickstart](https://nirholas.github.io/perpad/quickstart.html) · [Risk engine](https://nirholas.github.io/perpad/risk-engine.html) · [Roadmap](https://nirholas.github.io/perpad/roadmap.html)
 
 </div>
+
+perpad is an open-source TypeScript framework and CLI for running autonomous AI (LLM) trading agents on Hyperliquid perpetual futures, where every order passes a deterministic risk engine the model cannot override and every decision lands in a tamper-evident journal. It runs in paper mode on live prices by default and ships a read-only MCP server.
 
 An LLM agent reads live BTC and ETH prices from Hyperliquid, checks its account, then opens or closes isolated-margin perps. Every order passes a deterministic risk engine. Every thought, action and refusal is written to a hash-chained journal anyone can verify.
 
@@ -53,6 +55,12 @@ Paper mode uses real Hyperliquid prices with simulated fills, the 0.045% taker f
 
 ## Library
 
+perpad is installed from GitHub (it is not published to npm):
+
+```bash
+npm install github:nirholas/perpad
+```
+
 ```ts
 import { Agent, Journal, PaperVenue, HyperliquidPrices } from "perpad";
 
@@ -66,7 +74,9 @@ evaluate(
   { coin: "BTC", side: "long", leverage: 100, marginUsd: 900 },
   { openCoins: [], withdrawableUsd: 1000, dailyPnlUsd: 0, exchangeMaxLeverage: { BTC: 40 } },
   { markets: ["BTC"], maxLeverage: 50, marginPerTradeUsd: 100, maxOpenPositions: 1 },
-); // { allowed: true, adjusted: { leverage: 40, marginUsd: 100 } }
+);
+// { allowed: true, adjusted: { leverage: 40, marginUsd: 100 },
+//   reasons: ["leverage clamped 100x -> 40x", "margin clamped 900 -> 100.00 USD"] }
 ```
 
 ## MCP
@@ -74,6 +84,35 @@ evaluate(
 ```json
 { "mcpServers": { "perpad": { "command": "npx", "args": ["-y", "github:nirholas/perpad", "mcp", "journal/agent.jsonl"] } } }
 ```
+
+## FAQ
+
+**Is perpad a hosted service?**
+No. It is a library and CLI you run yourself, and you hold your own keys.
+
+**Can I try it without an exchange account or real money?**
+Yes. Paper mode is the default: it reads real Hyperliquid prices and simulates fills, the 0.045% taker fee and isolated liquidation, starting from `paper.startingUsd` (1000 by default). Only `ANTHROPIC_API_KEY` is needed. Set `"testnet": true` to use Hyperliquid testnet instead of mainnet.
+
+**Can the AI agent withdraw or transfer my funds?**
+No. The model has five tools and none of them withdraws, transfers, switches to cross margin or changes limits. Live mode expects a Hyperliquid API wallet key, which can trade but cannot withdraw, and refuses to start without both `--live` and `--i-understand-real-funds`.
+
+**What stops the model from using 100x leverage?**
+The risk engine (`evaluate()` in `src/risk.ts`) is plain code, not a prompt. It clamps leverage to the lower of your `maxLeverage` and the exchange's live cap, clamps margin to `marginPerTradeUsd`, caps open positions, allows only listed markets, and stops trading once the day's loss reaches `maxDailyLossUsd`. Every clamp and refusal is journaled.
+
+**How do I check that a journal has not been edited?**
+Run `perpad verify <journal.jsonl>`. Each entry carries the SHA-256 hash of the previous one, so the command prints `ok` with the entry count, or `TAMPERED` with the sequence number where the chain first breaks, and exits non-zero.
+
+**Which models does it support?**
+Any Claude model with tool use. The default is `claude-sonnet-5-5`; set `model` in the agent config to change it.
+
+**Why only BTC and ETH?**
+That is the example config's allow-list, not a limit of the engine. Any Hyperliquid perp can be listed in `limits.markets`; its leverage cap is read live from the exchange.
+
+**Can I use perpad from Claude Desktop, Claude Code or Cursor?**
+Yes, through the MCP server above. It is read-only: it lists live markets, dry-runs an order through the risk engine and audits a journal, and it never holds a key or places an order. The repo is also a Claude Code plugin marketplace (`/plugin marketplace add nirholas/perpad`).
+
+**Does it make money?**
+No claim is made. Leveraged trading is zero-sum before fees and most traders lose. Paper-trade first.
 
 ## Status and roadmap
 
@@ -102,7 +141,7 @@ MIT © nirholas
 
 If perpad saves you time, **[star it on GitHub](https://github.com/nirholas/perpad)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
 
-Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=perpad%3A%20Autonomous%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code%2C%20a&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Share on Bluesky](https://bsky.app/intent/compose?text=perpad%3A%20Autonomous%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code%2C%20a%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad&t=perpad%3A%20Autonomous%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code%2C%20a) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad&title=perpad%3A%20Autonomous%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code%2C%20a)
+Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=perpad%3A%20autonomous%20AI%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Share on Bluesky](https://bsky.app/intent/compose?text=perpad%3A%20autonomous%20AI%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad&t=perpad%3A%20autonomous%20AI%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fperpad&title=perpad%3A%20autonomous%20AI%20perp-trading%20agents%20on%20Hyperliquid%20with%20hard%20risk%20limits%20enforced%20in%20code)
 
 ## Built for AI agents too
 

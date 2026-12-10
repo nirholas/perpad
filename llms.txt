@@ -1,8 +1,8 @@
 # perpad
 
-> Autonomous perp-trading agents on Hyperliquid with hard risk limits enforced in code, a tamper-evident public journal, paper + live modes, and an MCP server.
+> Open-source TypeScript framework for autonomous AI perp-trading agents on Hyperliquid: hard risk limits enforced in code, a tamper-evident hash-chained decision journal, paper mode on live prices, and a read-only MCP server.
 
-perpad is an open-source repository by nirholas, part of the three.ws ecosystem.
+perpad is a TypeScript library and CLI by nirholas. An LLM agent reads live Hyperliquid prices and its account, then opens or closes isolated-margin perps. Every order passes a risk engine that enforces hard limits in code, and every thought, action and refusal is written to a hash-chained journal that `perpad verify` checks. Paper mode (real prices, simulated fills) is the default; live mode needs an explicit flag.
 
 ## Docs
 
@@ -12,6 +12,7 @@ perpad is an open-source repository by nirholas, part of the three.ws ecosystem.
 - [Features](https://github.com/nirholas/perpad/blob/HEAD/README.md#features)
 - [Library](https://github.com/nirholas/perpad/blob/HEAD/README.md#library)
 - [MCP](https://github.com/nirholas/perpad/blob/HEAD/README.md#mcp)
+- [FAQ](https://github.com/nirholas/perpad/blob/HEAD/README.md#faq)
 - [Status and roadmap](https://github.com/nirholas/perpad/blob/HEAD/README.md#status-and-roadmap)
 - [Security and risk](https://github.com/nirholas/perpad/blob/HEAD/README.md#security-and-risk)
 - [Contributing](https://github.com/nirholas/perpad/blob/HEAD/README.md#contributing)
@@ -24,5 +25,6 @@ perpad is an open-source repository by nirholas, part of the three.ws ecosystem.
 - [Issues](https://github.com/nirholas/perpad/issues)
 - [Discussions](https://github.com/nirholas/perpad/discussions)
 - [Homepage](https://nirholas.github.io/perpad/)
+- [Documentation site llms.txt](https://nirholas.github.io/perpad/llms.txt)
 - [three.ws](https://three.ws): the platform this is part of
 - [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)

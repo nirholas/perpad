@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ | perpad</title>
-<meta name="description" content="Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do.">
+<meta name="description" content="Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do.">
 <link rel="canonical" href="https://nirholas.github.io/perpad/faq.html">
 <meta name="theme-color" content="#0b0f14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="perpad">
 <meta property="og:title" content="FAQ | perpad">
-<meta property="og:description" content="Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do.">
+<meta property="og:description" content="Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do.">
 <meta property="og:url" content="https://nirholas.github.io/perpad/faq.html">
 <meta property="og:image" content="https://nirholas.github.io/perpad/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FAQ | perpad">
-<meta name="twitter:description" content="Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do.">
+<meta name="twitter:description" content="Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do.">
 <meta name="twitter:image" content="https://nirholas.github.io/perpad/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="https://nirholas.github.io/perpad/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/json" href="https://nirholas.github.io/perpad/.well-known/agent-card.json" title="A2A agent card">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"FAQ","description":"Answers on paper vs live mode, costs, models, leverage, liquidation, and what perpad does not do.","url":"https://nirholas.github.io/perpad/faq.html","dateModified":"2026-10-10","author":{"@type":"Person","name":"nirholas"},"isPartOf":{"@type":"WebSite","name":"perpad","url":"https://nirholas.github.io/perpad/"}}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"FAQ","description":"Answers on paper vs live mode, whether the agent can move funds, verifying a journal, costs, models, leverage, liquidation, and what perpad does not do.","url":"https://nirholas.github.io/perpad/faq.html","dateModified":"2026-12-10","author":{"@type":"Person","name":"nirholas"},"isPartOf":{"@type":"WebSite","name":"perpad","url":"https://nirholas.github.io/perpad/"}}]</script>
 <style>:root{--bg:#fff;--fg:#0f1720;--mut:#52606d;--line:#dde3ea;--card:#f5f7fa;--acc:#0a8f5b;--accfg:#fff;--code:#eef2f6}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0f14;--fg:#f2f5f8;--mut:#9aa7b5;--line:#1e2832;--card:#111820;--acc:#3ddc97;--accfg:#04120b;--code:#0f1620}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -62,6 +62,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <h1>FAQ</h1>
 <h3>Is this a hosted service?</h3><p>No. It is a library and CLI you run yourself. You hold your own keys.</p>
 <h3>Does it make money?</h3><p>No claim is made. Leveraged trading is zero-sum before fees and most traders lose. Paper-trade first.</p>
+<h3>Can I try it without an exchange account or real money?</h3><p>Yes. Paper mode is the default: real Hyperliquid prices, simulated fills, the 0.045% taker fee and isolated liquidation, starting from <code>paper.startingUsd</code> (1000 by default). Only <code>ANTHROPIC_API_KEY</code> is needed. Set <code>"testnet": true</code> to use Hyperliquid testnet.</p>
+<h3>Can the AI agent withdraw or transfer my funds?</h3><p>No. The model has five tools and none of them withdraws, transfers, switches to cross margin or changes limits. Live mode expects a Hyperliquid API wallet key, which can trade but cannot withdraw, and refuses to start without both <code>--live</code> and <code>--i-understand-real-funds</code>.</p>
+<h3>How do I check that a journal has not been edited?</h3><p>Run <code>perpad verify &lt;journal.jsonl&gt;</code>. It prints <code>ok</code> with the entry count, or <code>TAMPERED</code> with the sequence number where the hash chain first breaks, and exits non-zero.</p>
 <h3>Which models work?</h3><p>Any Claude model with tool use. The default is <code>claude-sonnet-5-5</code>; set <code>model</code> in the config.</p>
 <h3>What does a tick cost?</h3><p>A few LLM calls with short prompts. Cost scales with <code>intervalSec</code> and the model you choose.</p>
 <h3>Why only BTC and ETH?</h3><p>It is a default allow-list, not a limit of the engine. Any Hyperliquid perp can be listed in <code>markets</code>; the exchange cap is read live.</p>
